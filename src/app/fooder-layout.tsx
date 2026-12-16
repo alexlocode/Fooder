@@ -6,13 +6,18 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
-import { Heart, Soup, Utensils } from "lucide-react";
+import { Dices, Heart, House, Soup } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { RestaurantSummary } from "@/lib/restaurants";
 import styles from "./page.module.css";
 
 const storageKey = "fooder.likes";
+const tabs = [
+  { href: "/wheel", label: "隨機選餐", icon: Dices },
+  { href: "/", label: "主頁", icon: House },
+  { href: "/likes", label: "已喜歡", icon: Heart },
+];
 const LikesContext = createContext<{
   likes: string[];
   save: (ids: string[]) => void;
@@ -23,7 +28,7 @@ export function useLikes() {
   return value;
 }
 export function FooderLayout({ children }: { children: ReactNode }) {
-  const saved = usePathname() === "/likes";
+  const pathname = usePathname();
   const [likes, setLikes] = useState<string[]>([]);
   const [warning, setWarning] = useState(false);
 
@@ -61,25 +66,10 @@ export function FooderLayout({ children }: { children: ReactNode }) {
     <LikesContext.Provider value={{ likes, save }}>
       <div className={styles.app}>
         <header>
-          <nav>
-            <Link className={styles.brand} href="/">
-              <Soup size={34} strokeWidth={2.5} />
-              Fooder
-            </Link>
-            <Link className={styles.likes} href={saved ? "/" : "/likes"}>
-              {saved ? (
-                <>
-                  <Utensils size={18} />
-                  探索餐廳
-                </>
-              ) : (
-                <>
-                  <Heart size={19} />
-                  已喜歡 <b>{likes.length}</b>
-                </>
-              )}
-            </Link>
-          </nav>
+          <Link className={styles.brand} href="/">
+            <Soup size={34} strokeWidth={2.5} />
+            Fooder
+          </Link>
         </header>
         <main>
           {warning && (
@@ -90,6 +80,18 @@ export function FooderLayout({ children }: { children: ReactNode }) {
 
           {children}
         </main>
+        <nav className={styles.bottomNav} aria-label="主要選單">
+          {tabs.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-label={label}
+              aria-current={pathname === href ? "page" : undefined}
+            >
+              <Icon size={26} aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
       </div>
     </LikesContext.Provider>
   );

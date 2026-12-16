@@ -14,7 +14,7 @@ export default function LikesPage() {
   return (
     <>
       <title>Fooder｜已喜歡</title>
-      <h1>已喜歡</h1>
+      <h1>已喜歡{likes.length > 0 && `（${likes.length}）`}</h1>
       {likes.length ? (
         <Favorites
           key={likes.join(",")}

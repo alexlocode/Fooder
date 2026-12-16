@@ -2,6 +2,9 @@ body:has(.app) {
   margin: 0;
 }
 .app {
+  --nav-height: 60px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: calc(var(--nav-height) + var(--safe-bottom));
   --red: #e94932;
   --border: #e9e4dd;
   min-height: 100dvh;
@@ -46,20 +49,34 @@ body:has(.app) {
   background: white;
   border-bottom: 1px solid var(--border);
 }
-.app nav {
-  max-width: 1210px;
-  margin: auto;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-}
 .app .brand {
+  width: fit-content;
+  margin: auto;
+  padding: 14px 0;
   font-size: 32px;
   letter-spacing: -1.6px;
   font-weight: 900;
   color: var(--red);
 }
-.app .likes,
+.bottomNav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 200px));
+  justify-content: center;
+  background: white;
+  box-shadow: 0 -1px var(--border);
+  padding-bottom: var(--safe-bottom);
+}
+.bottomNav a {
+  height: var(--nav-height);
+  color: #766f68;
+}
+.bottomNav a[aria-current],
+.bottomNav a:hover {
+  color: #ce3925;
+}
 .filter {
   border: 1px solid var(--border);
   padding: 10px 17px;
@@ -67,22 +84,13 @@ body:has(.app) {
   background: white;
   font-size: 15px;
 }
-.likes svg,
 .list button:last-child,
 .app .detail {
   color: var(--red);
 }
-.likes b {
-  background: #feebe5;
-  color: #c53724;
-  border-radius: 22px;
-  min-width: 22px;
-  line-height: 22px;
-  font-size: 13px;
-}
 .app main {
   max-width: 920px;
-  padding: clamp(26px, 6vh, 76px) 24px 24px;
+  padding: clamp(16px, 12vh - 64px, 76px) 24px 24px;
   margin: auto;
 }
 .app h1 {
@@ -299,15 +307,9 @@ body:has(.app) {
   padding: 12px;
 }
 @media (max-width: 760px) {
-  .app nav {
-    padding: 12px 5%;
-  }
   .app .brand {
     font-size: 26px;
-  }
-  .app .likes {
-    padding: 8px 12px;
-    font-size: 14px;
+    padding: 9px 0;
   }
   .app main {
     padding: 20px 14px;
@@ -337,7 +339,7 @@ body:has(.app) {
   }
   .photo {
     min-height: 0;
-    height: clamp(180px, 32svh, 320px);
+    height: clamp(150px, 100svh - 584px - var(--safe-bottom), 320px);
   }
   .info {
     padding: 18px 20px;
@@ -363,6 +365,22 @@ body:has(.app) {
   }
   .actions button {
     height: 46px;
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .app main {
+    padding-block: 10px;
+  }
+  .app h1,
+  .filters,
+  .app .detail {
+    margin-bottom: 8px;
+  }
+  .info {
+    padding-block: 10px;
+  }
+  .actions {
+    padding-top: 8px;
   }
 }
 @media (max-width: 390px) {
